@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         CPA SPEC SITE TEMPLATE v2.0 — Zaffre / Sol Seven Studios LLC
+
+         CUSTOMIZED FOR: Dodd, Drennan & Associates, PLLC
+         Nashville's Music Row CPAs
+
+         ZERO EXTERNAL DEPENDENCIES. Pure HTML + CSS. System fonts.
+         Single file. Fast loading. Professional.
+         ============================================================ -->
+
+    <title>Dodd Drennan CPA | Nashville Music Row CPAs | Tax &amp; Accounting</title>
+    <meta name="description" content="Nashville's Music Row CPA firm specializing in entertainment industry taxes and business planning. 20+ years serving musicians, producers, and Nashville businesses. Call (615) 322-9600.">
+
+    <style>
+        /* ==================== RESET & VARIABLES ==================== */
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2d5986;
+            --primary-dark: #0f2440;
+            --gold: #b8860b;
+            --gold-light: #d4a855;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --bg: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-section: #f1f5f9;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --max-w: 1140px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Gemini watermark cover — all AI images have a small star logo bottom-right.
+           Scale up slightly so object-fit:cover crops edges, plus corner gradient. */
+        .img-cover {
+            position: relative;
+            overflow: hidden;
+        }
+        .img-cover img {
+            transform: scale(1.06);
+            transform-origin: top left;
+        }
+        .img-cover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        /* Dark variant (for hero, CTA, dark sections) */
+        .wm-dark::after {
+            background: radial-gradient(ellipse at bottom right, rgba(0,0,0,0.5) 0%, transparent 70%);
+        }
+        /* Light variant (for about section, light backgrounds) */
+        .wm-light::after {
+            background: radial-gradient(ellipse at bottom right, var(--bg-light) 0%, transparent 70%);
+        }
+
+        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+        /* ==================== ZAFFRE DEMO BANNER ==================== */
+        .demo-banner {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.85);
+            text-align: center;
+            padding: 10px 24px;
+            font-size: 13px;
+            letter-spacing: 0.01em;
+        }
+        .demo-banner strong { color: #fff; }
+        .demo-banner a {
+            color: var(--gold-light);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            font-weight: 600;
+        }
+        .demo-banner a:hover { color: #fff; }
+
+        /* ==================== HEADER / NAV ==================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s ease;
+        }
+        .header.scrolled { box-shadow: var(--shadow-md); }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-phone {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .header-phone svg { margin-right: 4px; vertical-align: -2px; }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 12px 28px;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            line-height: 1.4;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(26,54,93,0.25);
+        }
+        .btn-outline-white {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255,255,255,0.35);
+        }
+        .btn-outline-white:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            box-shadow: 0 4px 12px rgba(184,134,11,0.3);
+        }
+        .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            position: relative;
+            background: var(--primary-dark);
+            padding: 100px 0 80px;
+            overflow: hidden;
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/Modern Office at Dusk.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(15,36,64,0.95) 0%,
+                rgba(26,54,93,0.88) 40%,
+                rgba(26,54,93,0.75) 70%,
+                rgba(26,54,93,0.6) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50px;
+            margin-bottom: 32px;
+        }
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        .hero-badge span {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== STATS BAR ==================== */
+        .stats-bar {
+            position: relative;
+            z-index: 10;
+            margin-top: -48px;
+            margin-bottom: 40px;
+        }
+        .stats-inner {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border);
+        }
+        .stat-item {
+            padding: 28px 24px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* ==================== SECTION BASICS ==================== */
+        .section { padding: 80px 0; }
+        .section-alt { background: var(--bg-light); }
+        .section-dark {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .section-header {
+            margin-bottom: 56px;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+        .section-dark .section-label { color: var(--gold-light); }
+        .section-dark .section-title { color: #fff; }
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 520px;
+            line-height: 1.65;
+            margin-top: 16px;
+        }
+        .section-dark .section-subtitle { color: rgba(255,255,255,0.6); }
+
+        /* ==================== SERVICE CARDS ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .service-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ==================== INDUSTRY TAGS ==================== */
+        .industry-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .industry-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* ==================== IMAGE BAND (full-width divider) ==================== */
+        .image-band {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+        .image-band img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            transform: scale(1.06);
+            transform-origin: top left;
+        }
+        .image-band-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15,36,64,0.6) 0%, rgba(26,54,93,0.35) 100%);
+            z-index: 1;
+        }
+        .image-band-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .image-band-content h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+        .image-band-content p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.75);
+            margin-top: 8px;
+        }
+        @media (max-width: 768px) {
+            .image-band { height: 220px; }
+            .image-band-content h3 { font-size: 22px; }
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 420px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ==================== TEAM ==================== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .team-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+        .team-card:hover { box-shadow: var(--shadow-md); }
+        .team-photo {
+            height: 260px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+        .team-initials {
+            font-size: 48px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.2);
+        }
+        .team-info { padding: 24px; }
+        .team-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .team-info .team-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+        .team-info p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ==================== WHY CHOOSE US ==================== */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .trust-card {
+            text-align: center;
+            padding: 32px 20px;
+        }
+        .trust-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .trust-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .trust-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        /* ==================== CTA SECTION ==================== */
+        .cta-section {
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+            padding: 72px 0;
+        }
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/Financial Charts Moody.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+        }
+        .cta-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26,54,93,0.92), rgba(15,36,64,0.95));
+        }
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        .cta-content h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+        .cta-content p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 32px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .testimonials-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonials-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/Financial Documents Close-Up.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+        }
+        .testimonials-section > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .testimonial-quote {
+            font-size: 28px;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .testimonial-card p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .testimonial-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .testimonial-role {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ==================== CONTACT ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-icon svg { color: var(--primary); }
+        .contact-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .contact-value {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+        .contact-value a {
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+        .contact-value a:hover { text-decoration: underline; }
+
+        .contact-form {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+        .contact-form h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .contact-form .form-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: var(--font);
+            font-size: 15px;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,54,93,0.08);
+            background: #fff;
+        }
+        .form-input::placeholder { color: var(--text-lighter); }
+        textarea.form-input { resize: none; min-height: 100px; }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.65);
+            padding: 64px 0 32px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .footer-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            max-width: 300px;
+        }
+        .footer-heading {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .footer-bottom a { color: rgba(255,255,255,0.4); }
+        .footer-bottom a:hover { color: rgba(255,255,255,0.7); }
+
+        /* ==================== MOBILE MENU ==================== */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-menu {
+            display: none;
+            padding: 16px 24px 24px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+        .mobile-menu.open { display: block; }
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu .btn {
+            width: 100%;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .header-phone { display: none; }
+            .mobile-toggle { display: block; }
+
+            .hero { padding: 72px 0 60px; min-height: auto; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons .btn { width: 100%; text-align: center; }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item:nth-child(1),
+            .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+
+            .section { padding: 56px 0; }
+            .section-title { font-size: 28px; }
+            .section-header { margin-bottom: 36px; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-image { height: 280px; }
+            .team-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .trust-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+            .cta-content h2 { font-size: 28px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== DEMO BANNER ==================== -->
+    <div class="demo-banner">
+        This is a website concept designed for <strong>Dodd, Drennan & Associates, PLLC</strong> by Zaffre.
+        This takes 2 weeks to build.
+        <a href="mailto:zaffrestudios@gmail.com">Interested? Let's talk &rarr;</a>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">Dodd Drennan</a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="tel:6153229600" class="header-phone">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    (615) 322-9600
+                </a>
+                <a href="#contact" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+
+            <button class="mobile-toggle" id="menuToggle" aria-label="Menu">
+                <svg width="24" height="24" fill="none" stroke="var(--text)" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:6153229600" class="btn btn-primary">Call (615) 322-9600</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span>Nashville's Music Row CPAs</span>
+                </div>
+
+                <h1>Expert Tax &amp; Accounting for Musicians &amp; Music Industry Professionals</h1>
+
+                <p>20+ years helping Nashville's creative professionals, entrepreneurs, and businesses navigate complex taxes and build financial wealth. Located on iconic Music Row, we specialize in the entertainment industry.</p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-gold">
+                        Schedule a Consultation
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="tel:6153229600" class="btn btn-outline-white">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        Call (615) 322-9600
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS BAR ==================== -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-inner">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">800+</div>
+                    <div class="stat-label">Clients Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: var(--gold);">CPA</div>
+                    <div class="stat-label">Certified Professionals</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="font-size:24px;">Music Row</div>
+                    <div class="stat-label">Industry Recognized</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">Comprehensive Financial Services</h2>
+                <div class="section-divider"></div>
+                <p class="section-subtitle">From individual tax returns to complex business advisory, we provide the expertise your financial future demands.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Tax Planning &amp; Preparation</h3>
+                    <p>Strategic tax planning and preparation for individuals, businesses, and entertainment professionals. We find every deduction.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Entertainment &amp; Music Industry Tax</h3>
+                    <p>Specialized tax services for musicians, producers, songwriters, and entertainment businesses on Music Row and beyond.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Business Consulting</h3>
+                    <p>Financial strategy, cash flow management, and business growth advisory for Nashville entrepreneurs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>IRS Audit Representation</h3>
+                    <p>If the IRS comes calling, we handle it. Full audit representation and resolution services.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Estate &amp; Trust Planning</h3>
+                    <p>Comprehensive estate, trust, and succession planning to protect your assets and your legacy.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Financial Planning</h3>
+                    <p>Personal and business financial planning to help you build wealth and plan for the future.</p>
+                </div>
+            </div>
+
+            <!-- Industry Tags -->
+            <div style="margin-top: 48px; text-align: center;">
+                <div class="section-label">Industries We Serve</div>
+                <div class="industry-tags" style="justify-content: center; margin-top: 16px;">
+                    <span class="industry-tag">Entertainment &amp; Music</span>
+                    <span class="industry-tag">Restaurants &amp; Hospitality</span>
+                    <span class="industry-tag">Healthcare</span>
+                    <span class="industry-tag">Professional Services</span>
+                    <span class="industry-tag">Real Estate</span>
+                    <span class="industry-tag">Startups</span>
+                    <span class="industry-tag">Nonprofits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== IMAGE BAND ==================== -->
+    <div class="image-band img-cover wm-dark">
+        <img src="images/The Consultation.jpg" alt="CPA consultation meeting">
+        <div class="image-band-overlay"></div>
+        <div class="image-band-content">
+            <div>
+                <h3>Your Finances Deserve Personal Attention</h3>
+                <p>We sit down with every client, face to face, to build a plan that works.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-label">About the Firm</div>
+                    <h2 class="section-title">A Legacy of Financial Excellence</h2>
+                    <div class="section-divider" style="margin-bottom: 24px;"></div>
+                    <p>For over 20 years, Dodd, Drennan & Associates, PLLC has been a trusted partner for musicians, creative professionals, and businesses in Nashville. Our location on iconic Music Row puts us at the heart of the entertainment industry, where we've developed deep expertise in the unique financial challenges artists and producers face.</p>
+                    <p>We believe in building lasting relationships &mdash; understanding your unique financial situation and crafting strategies that protect and grow your assets. Our team combines decades of experience with current expertise to deliver results you can count on.</p>
+                    <p>Whether you're a touring musician managing multiple income streams, a songwriter maximizing publishing royalties, a small business navigating growth, or an established company seeking strategic financial counsel &mdash; we're here for you.</p>
+                </div>
+                <div class="about-image img-cover wm-light">
+                    <img src="images/CPA Workspace.jpg" alt="Professional accounting workspace" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TEAM ==================== -->
+    <section id="team" class="section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <div class="section-label">Our Team</div>
+                <h2 class="section-title">Meet Your Financial Partners</h2>
+                <div class="section-divider" style="margin: 0 auto;"></div>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="images/team-1.jpg" alt="Mike Dodd, CPA" onerror="this.style.display='none'">
+                        <span class="team-initials">MD</span>
+                    </div>
+                    <div class="team-info">
+                        <h3>Mike Dodd, CPA</h3>
+                        <div class="team-title">Managing Partner</div>
+                        <p>Mike Dodd has spent his career helping Nashville's business owners, entrepreneurs, and creative professionals navigate the complexities of tax and financial planning. Located on iconic Music Row, Mike brings a deep understanding of the entertainment industry alongside comprehensive tax expertise.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo" style="background: linear-gradient(135deg, var(--primary-light), #4a7cb5);">
+                        <img src="images/team-2.jpg" alt="Thomas Drennan, CPA" onerror="this.style.display='none'">
+                        <span class="team-initials">TD</span>
+                    </div>
+                    <div class="team-info">
+                        <h3>Thomas Drennan, CPA</h3>
+                        <div class="team-title">Partner, Tax Planning</div>
+                        <p>Thomas Drennan leads the firm's tax planning and preparation practice, specializing in entertainment industry taxes and business succession planning. His expertise spans corporations, partnerships, trusts, estates, and not-for-profits &mdash; with a particular focus on the unique needs of Nashville's creative community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <div class="section-label">Why Dodd Drennan</div>
+                <h2 class="section-title">Built on Trust. Driven by Results.</h2>
+                <div class="section-divider" style="margin: 0 auto;"></div>
+            </div>
+
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-number">20+</div>
+                    <div class="trust-title">Years of Experience</div>
+                    <div class="trust-desc">Decades of expertise guiding individuals and businesses through complex financial landscapes.</div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-number" style="color: var(--primary-light);">Music Row</div>
+                    <div class="trust-title">Industry Located</div>
+                    <div class="trust-desc">Located on iconic Music Row in Nashville, we understand the entertainment industry like no one else.</div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-number" style="color: var(--gold);">CPA</div>
+                    <div class="trust-title">Certified Professionals</div>
+                    <div class="trust-desc">Licensed CPAs committed to the highest standards of accuracy, ethics, and professional practice.</div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-number">365</div>
+                    <div class="trust-title">Year-Round Support</div>
+                    <div class="trust-desc">We don't disappear after April 15th. Your financial wellbeing is our priority every day of the year.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="cta-overlay"></div>
+        <div class="container cta-content">
+            <h2>Ready to Take Control of Your Finances?</h2>
+            <p>Schedule a free consultation and discover how Dodd Drennan can help you achieve your financial goals.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-gold">Schedule a Consultation</a>
+                <a href="tel:6153229600" class="btn btn-outline-white">Call (615) 322-9600</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section id="testimonials" class="section section-dark testimonials-section">
+        <div class="testimonials-bg"></div>
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <div class="section-divider" style="margin: 0 auto;"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <p>Working with Dodd Drennan completely changed how I manage my music career finances. They helped me understand my income from streaming, publishing, and live shows. Couldn't do this without them.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CS</div>
+                        <div>
+                            <div class="testimonial-name">Chris S.</div>
+                            <div class="testimonial-role">Singer-Songwriter, Nashville</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <p>As a record producer juggling multiple projects and clients, my taxes were a nightmare. Dodd Drennan made it simple and saved me thousands. They truly understand the music business.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: var(--gold);">JP</div>
+                        <div>
+                            <div class="testimonial-name">James P.</div>
+                            <div class="testimonial-role">Music Producer, Music Row</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">&ldquo;</div>
+                    <p>We run a successful restaurant on Broadway and Dodd Drennan has been essential to our growth. They're responsive, proactive, and genuinely invested in our success. Highly recommend them.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: #4a7cb5;">RC</div>
+                        <div>
+                            <div class="testimonial-name">Rachel C.</div>
+                            <div class="testimonial-role">Restaurant Owner, Nashville</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div>
+                    <div class="img-cover wm-light" style="border-radius: var(--radius); overflow: hidden; height: 180px; margin-bottom: 28px;">
+                        <img src="images/Office Overhead.jpg" alt="Organized accounting workspace" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%;">
+                    </div>
+                    <div class="section-label">Get in Touch</div>
+                    <h2 class="section-title">Let's Start a Conversation</h2>
+                    <div class="section-divider" style="margin-bottom: 24px;"></div>
+                    <p style="color: var(--text-light); line-height: 1.7; margin-bottom: 32px;">Whether you have a quick question or need comprehensive financial guidance, our team is ready to help. Reach out today for a free initial consultation.</p>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value"><a href="tel:6153229600">(615) 322-9600</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value"><a href="mailto:info@mikedoddcpa.com">info@mikedoddcpa.com</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Office</div>
+                            <div class="contact-value">1204 16th Avenue South, Nashville, TN 37212</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Hours</div>
+                            <div class="contact-value">Mon &ndash; Fri: 8:30 AM &ndash; 5:00 PM<br><span style="font-size:13px; color: var(--text-lighter);">Extended hours during tax season</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="contact-form">
+                    <h3>Request a Free Consultation</h3>
+                    <p class="form-subtitle">We'll get back to you within 1 business day.</p>
+
+                    <form action="#" method="POST">
+                        <div class="form-row">
+                            <input type="text" name="first_name" placeholder="First Name" required class="form-input">
+                            <input type="text" name="last_name" placeholder="Last Name" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email Address" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Phone Number" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <select name="service" class="form-input">
+                                <option value="">What can we help with?</option>
+                                <option value="entertainment-tax">Entertainment &amp; Music Industry Tax</option>
+                                <option value="tax-planning">Tax Planning &amp; Preparation</option>
+                                <option value="business-consulting">Business Consulting</option>
+                                <option value="irs-audit">IRS Audit Representation</option>
+                                <option value="estate-planning">Estate &amp; Trust Planning</option>
+                                <option value="financial-planning">Financial Planning</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Tell us about your situation..." class="form-input"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                            Request Consultation
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Dodd Drennan</div>
+                    <p class="footer-desc">Nashville's Music Row CPAs. Providing comprehensive financial services to musicians, creative professionals, and businesses in Nashville and beyond.</p>
+                </div>
+                <div>
+                    <div class="footer-heading">Quick Links</div>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Contact Us</div>
+                    <ul class="footer-links">
+                        <li>1204 16th Avenue South, Nashville, TN 37212</li>
+                        <li><a href="tel:6153229600">(615) 322-9600</a></li>
+                        <li><a href="mailto:info@mikedoddcpa.com">info@mikedoddcpa.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Dodd, Drennan &amp; Associates, PLLC. All rights reserved.</span>
+                <a href="https://zaffre.website" target="_blank">Website by Zaffre</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MINIMAL JS ==================== -->
+    <script>
+        // Mobile menu
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.remove('open');
+            });
+        });
+        // Sticky nav shadow
+        window.addEventListener('scroll', function() {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+
+</body>
+</html>
